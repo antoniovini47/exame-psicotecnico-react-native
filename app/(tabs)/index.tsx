@@ -12,6 +12,7 @@ import { currentIndex, type Round } from '../../src/domain/reasoning';
 import { loadProgress, loadRound, QUICK_ROUND_SIZE } from '../../src/session';
 import { radius, usePalette } from '../../src/theme';
 import { Button } from '../../src/ui/Button';
+import { GamePromo } from '../../src/ui/GamePromo';
 import { Icon } from '../../src/ui/Icon';
 import { Mascot } from '../../src/ui/Mascot';
 import { ProgressBar } from '../../src/ui/ProgressBar';
@@ -92,6 +93,8 @@ export default function Home() {
             onPress={() => startQuickRound(router)}
           />
         </View>
+
+        <GamePromo />
       </ScrollView>
     </SafeAreaView>
   );
