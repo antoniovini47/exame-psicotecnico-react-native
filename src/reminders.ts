@@ -50,9 +50,11 @@ export function useReminderScheduling(): void {
 
 export function useReminderOpenTracking(): void {
   const response = Notifications.useLastNotificationResponse();
-  const daysLater = response?.notification.request.content.data?.daysLater;
 
   useEffect(() => {
-    if (typeof daysLater === 'number') track('reminder_open', { days_later: daysLater });
-  }, [daysLater]);
+    const daysLater = response?.notification.request.content.data?.daysLater;
+    if (typeof daysLater !== 'number') return;
+    track('reminder_open', { days_later: daysLater });
+    Notifications.clearLastNotificationResponseAsync();
+  }, [response]);
 }
