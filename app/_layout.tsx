@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { initAds } from '../src/ads/ads';
 import { initAnalytics, trackScreen } from '../src/analytics';
+import { useReminderOpenTracking, useReminderScheduling } from '../src/reminders';
 import { usePalette } from '../src/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -14,6 +15,8 @@ initAds();
 export default function RootLayout() {
   const palette = usePalette();
   const pathname = usePathname();
+  useReminderScheduling();
+  useReminderOpenTracking();
   const [loaded, error] = useFonts({ Nunito_400Regular, Nunito_700Bold, Nunito_800ExtraBold, Nunito_900Black });
 
   useEffect(() => {

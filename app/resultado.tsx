@@ -15,6 +15,7 @@ import { Icon } from '../src/ui/Icon';
 import { Mascot } from '../src/ui/Mascot';
 import { ProgressBar } from '../src/ui/ProgressBar';
 import { Text } from '../src/ui/Text';
+import { askReminderPermission } from '../src/reminders';
 import { maybeAskReview } from '../src/review';
 
 const RACIOCINIO_URL = 'https://play.google.com/store/apps/details?id=com.rotech.testederaciociniolgico';
@@ -41,6 +42,7 @@ export default function Result() {
     const timer = setTimeout(() => {
       maybeAskReview(share).then((asked) => {
         reviewAsked.current = asked;
+        if (!asked) askReminderPermission();
       });
     }, REVIEW_DELAY_MS);
     return () => clearTimeout(timer);

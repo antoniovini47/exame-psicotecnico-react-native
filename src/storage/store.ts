@@ -6,6 +6,7 @@ export const keys = {
   lastInterstitialAt: 'ads.lastInterstitialAt',
   adFreeUntil: 'ads.adFreeUntil',
   reviewAskedAt: 'review.askedAt',
+  reminderAskedAt: 'reminder.askedAt',
 } as const;
 
 type Key = (typeof keys)[keyof typeof keys];
